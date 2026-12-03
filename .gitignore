@@ -1,0 +1,11 @@
+# Never commit game binaries, backups, generated output, or local test reports.
+*.exe
+*.dll
+*.bak
+*.tmp
+*.log
+*.zip
+build/
+temp/
+test-results.json
+__pycache__/

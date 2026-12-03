@@ -1,0 +1,24 @@
+name: Patch tool tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run synthetic tests with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & .\Test-PatchCameraSway.ps1
+          $report = Get-Content -LiteralPath .\test-results.json -Raw | ConvertFrom-Json
+          if (-not $report.allPassed -or $report.count -lt 24) {
+            throw 'Synthetic test report did not confirm every required test.'
+          }

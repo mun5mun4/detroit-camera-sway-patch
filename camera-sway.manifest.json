@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "patchName": "Detroit camera micro-sway suppression",
+  "originalSHA256": "ecf52321921387e683904e089082d76b973326fc093af14e524056715519c1cf",
+  "patchedSHA256": "698f492fde7b26e614c488c129609674fb00de05a7622192ef862eb5fcd3809b",
+  "sourceBytes": 57986328,
+  "changedByteCount": 15,
+  "patches": [
+    {
+      "offset": "0x9E5E70",
+      "before": "29 67 9E 00",
+      "after": "4A 68 9E 00",
+      "purpose": "Single-axis camera noise mode 2: select common cleanup instead of pose modification."
+    },
+    {
+      "offset": "0x9E5E74",
+      "before": "74 67 9E 00",
+      "after": "4A 68 9E 00",
+      "purpose": "Single-axis camera noise mode 3: select common cleanup instead of pose modification."
+    },
+    {
+      "offset": "0x9E5E78",
+      "before": "93 67 9E 00",
+      "after": "4A 68 9E 00",
+      "purpose": "Single-axis camera noise mode 4: select common cleanup instead of pose modification."
+    },
+    {
+      "offset": "0x9E5E7C",
+      "before": "B2 67 9E 00",
+      "after": "4A 68 9E 00",
+      "purpose": "Single-axis camera noise mode 5: select common cleanup instead of pose modification."
+    },
+    {
+      "offset": "0x9E5E80",
+      "before": "D2 67 9E 00",
+      "after": "4A 68 9E 00",
+      "purpose": "Single-axis camera noise mode 6: select common cleanup instead of pose modification."
+    },
+    {
+      "offset": "0x9E5E84",
+      "before": "F2 67 9E 00",
+      "after": "4A 68 9E 00",
+      "purpose": "Single-axis camera noise mode 7: select common cleanup instead of pose modification."
+    },
+    {
+      "offset": "0x9E4390",
+      "before": "44 0F 28 C8",
+      "after": "45 0F 57 C9",
+      "purpose": "Multi-axis camera noise: zero the six-axis amplitude after state/envelope update."
+    }
+  ],
+  "limitations": [
+    "No game launch, runtime observation, or machine-code emulation performed.",
+    "Actual symptomatic scene linkage remains subject to user gameplay test."
+  ]
+}
